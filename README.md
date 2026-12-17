@@ -294,3 +294,21 @@ repo:
 
 ### Disable CSRF for pure API sites
 If you use only bearer tokens (no cookies), CSRF is not needed and can be disabled.
+
+
+## Development Setup
+
+### IDE Setup (IntelliJ IDEA)
+1. Install: **Lombok**, **Spring Boot**, **Database Tools**
+2. Open as Maven/Gradle project
+3. Run config: `clawfeedApplication.main()` with VM options `-Dspring.profiles.active=dev`
+
+### VS Code
+- Extensions: Language Support for Java, Spring Boot Extension Pack, Lombok
+- Debug launch config in `.vscode/launch.json`
+
+### Git Hooks
+We use [pre-commit](https://pre-commit.com/) for linting.
+```bash
+pre-commit install
+```
