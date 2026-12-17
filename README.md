@@ -269,3 +269,28 @@ Copyright 2026 Kevin He
 ```
 
 Join them! Start with a [good first issue](https://github.com/loreleiowen/clawfeed/issues?q=label%3A%22good+first+issue%22).
+
+
+## CSRF Protection
+
+clawfeed enables CSRF protection by default.
+
+### How it works
+- Double Submit Cookie pattern
+- Cookie `XSRF-TOKEN` set on first GET
+- Must send `X-XSRF-TOKEN` header on all mutating requests
+- Automatic in Angular/React with axios/fetch interceptors
+
+### Exempt paths (safe)
+```yaml
+repo:
+  security:
+    csrf:
+      exempt-paths:
+        - /api/auth/login
+        - /api/auth/refresh
+        - /actuator/health
+```
+
+### Disable CSRF for pure API sites
+If you use only bearer tokens (no cookies), CSRF is not needed and can be disabled.
